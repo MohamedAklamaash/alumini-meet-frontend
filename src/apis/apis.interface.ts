@@ -108,6 +108,7 @@ export interface Event {
     updatedAt: string;
     eventName: string;
     about: string;
+    askSongPreference?: boolean;
 }
 
 export type GetAllEventsResponse = Event[];
@@ -128,12 +129,14 @@ export interface JoinedActivity {
     updatedAt: string;
     eventId: string;
     userId: string;
+    songPreference?: string | null;
     event: {
         id: string;
         createdAt: string;
         updatedAt: string;
         eventName: string;
         about: string;
+        askSongPreference?: boolean;
     };
 }
 
@@ -206,24 +209,12 @@ export interface GradYearCountResponse {
 
 export interface AllUsersResponse {
     id: string;
-    role: string;
-    createdAt: string;
-    updatedAt: string;
     email: string;
+    createdAt: string;
     isCompleted: boolean;
-    isOTPVerified: boolean;
-    isChangingPassword: boolean;
-    otp: string | null;
-    needsManualVerification: boolean;
     foodPreference: FoodPreference | null;
     profile: {
-        id: string;
-        userId: string;
-        createdAt: string;
-        updatedAt: string;
         name: string;
-        email: string;
-        password: string;
         gender: string | null;
         rollNumber: string | null;
         phoneNumber: string | null;
@@ -231,7 +222,7 @@ export interface AllUsersResponse {
         graduationYear: number | null;
         address: string | null;
         course: Course | null;
-    };
+    } | null;
 }
 
 export interface CreateEventRequest {

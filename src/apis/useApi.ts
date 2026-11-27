@@ -19,7 +19,7 @@ const fetchApi = async <TRequest>({ method, url, auth, body, params }: ApiConfig
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
       localStorageService.removeItem("access_token");
-      window.location.href = "/home";
+      window.location.href = "/";
     }
     throw error;
   }

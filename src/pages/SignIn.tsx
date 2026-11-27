@@ -1,179 +1,84 @@
-import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { localStorageService } from "@/services/localStorage.service";
-import { useApi } from "@/apis/useApi";
-import { HttpMethod, ApiEndpoints } from "@/apis/apis.enum";
-import { SignInRequest, SignInResponse } from "@/apis/apis.interface";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { UseMutationResult } from "@tanstack/react-query";
-import { z, ZodIssue } from "zod";
-import { Eye, EyeOff } from "lucide-react";
+import { z } from "zod";
+import type { UseMutationResult } from "@tanstack/react-query";
+import { useApi } from "@/apis/useApi";
+import { ApiEndpoints, HttpMethod } from "@/apis/apis.enum";
+import type { SignInRequest, SignInResponse } from "@/apis/apis.interface";
+import { localStorageService } from "@/services/localStorage.service";
+import { toastApiError } from "@/lib/apiError";
+import { homeFor, roleFromToken } from "@/lib/session";
+import AuthShell from "@/components/shared/AuthShell";
+import { Field } from "@/components/shared/Field";
+import SsoButton from "@/components/shared/SsoButton";
+import { Button } from "@/components/ui/button";
 
-// Define Zod schema for SignInRequest
-const signInSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters long")
-    .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-    .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-    .regex(/[0-9]/, "Password must contain at least one number")
-    .regex(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one special character"),
+const schema = z.object({
+  email: z.string().email("Enter a valid email address"),
+  password: z.string().min(1, "Enter your password"),
 });
 
-const SignIn = () => {
-  const navigate = useNavigate();
+type Errors = Partial<Record<keyof SignInRequest, string>>;
 
-  // Check for access token on mount
+export default function SignIn() {
+  const navigate = useNavigate();
+  const [form, setForm] = useState<SignInRequest>({ email: "", password: "" });
+  const [errors, setErrors] = useState<Errors>({});
+
   useEffect(() => {
-    const accessToken = localStorageService.getItem<string>("access_token");
-    if (accessToken) {
-      navigate("/dashboard", { replace: true });
-    }
-    // No redirect for unauthenticated users; allow them to stay on /signin
+    if (localStorageService.getItem<string>("access_token")) navigate(homeFor(roleFromToken()), { replace: true });
   }, [navigate]);
 
-  const [formData, setFormData] = useState<SignInRequest>({
-    email: "",
-    password: "",
-  });
+  const mutation = useApi<SignInResponse, SignInRequest>(HttpMethod.POST, false, "signin", {
+    url: ApiEndpoints.SIGNIN,
+  }) as UseMutationResult<SignInResponse, Error, SignInRequest, unknown>;
 
-  const [showPassword, setShowPassword] = useState(false);
-
-  // Define mutation with correct input type (SignInRequest)
-  const mutation = useApi<SignInResponse, SignInRequest>(
-    HttpMethod.POST,
-    false,
-    "signin",
-    {
-      url: ApiEndpoints.SIGNIN,
-    }
-  ) as UseMutationResult<SignInResponse, Error, SignInRequest, unknown>;
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const togglePasswordVisibility = () => {
-    setShowPassword((prev) => !prev);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Validate input using Zod
-    const validation = signInSchema.safeParse(formData);
-    if (!validation.success) {
-      validation.error.errors.forEach((err: ZodIssue) => toast.error(err.message));
+    const parsed = schema.safeParse(form);
+    if (!parsed.success) {
+      setErrors(Object.fromEntries(parsed.error.issues.map((i) => [i.path[0], i.message])));
       return;
     }
-
-    // Pass formData to mutation
-    mutation.mutate(formData, {
+    setErrors({});
+    mutation.mutate(form, {
       onSuccess: (data) => {
-        toast.success("Signed in successfully");
         localStorageService.setItem("access_token", data.access_token);
-        if (data.isProfileCompleted === undefined || data.isProfileCompleted) {
-          navigate("/dashboard");
-        } else {
-          navigate("/profile-update");
-        }
+        toast.success("Welcome back");
+        navigate(homeFor(roleFromToken(data.access_token), data.isProfileCompleted), { replace: true });
       },
-      onError: (error: any) => {
-        if (error.response) {
-          const { status, data } = error.response;
-          if (status === 400) {
-            if (Array.isArray(data.message)) {
-              data.message.forEach((msg: string) => toast.error(msg));
-            } else if (data.message === "User is not OTP verified") {
-              toast.error("Please verify your OTP first.");
-            } else {
-              toast.error("Invalid request. Please check your input.");
-            }
-          } else if (status === 500) {
-            toast.error("Server error! Please try again later.");
-          } else {
-            toast.error(data.message || "Something went wrong.");
-          }
-        } else {
-          toast.error("Network error. Please check your connection.");
+      onError: (error) => {
+        if ((error as { response?: { data?: { message?: string } } }).response?.data?.message === "User is not OTP verified") {
+          localStorageService.setItem("email", form.email);
+          navigate("/verify-otp");
+          return;
         }
+        toastApiError(error);
       },
     });
   };
 
   return (
-    <>
-      <style>{`
-        .no-password-toggle::-ms-reveal,
-        .no-password-toggle::-ms-clear,
-        .no-password-toggle::-webkit-credentials-auto-fill-button {
-          display: none !important;
-        }
-      `}</style>
-      <div className="min-h-screen flex items-center justify-center bg-[#f9f5ef] px-4">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-          <h2 className="text-3xl font-bold text-center text-[#c19a5b] mb-8">
-            Welcome Back 👋
-          </h2>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-[#1f1f1f]">
-                Email Address
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#c19a5b] text-[#1f1f1f] placeholder-gray-400"
-              />
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-[#1f1f1f]">
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="••••••••"
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#c19a5b] text-[#1f1f1f] placeholder-gray-400 no-password-toggle"
-                />
-                <button
-                  type="button"
-                  onClick={togglePasswordVisibility}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
-            <button
-              type="submit"
-              className="w-full bg-[#c19a5b] text-white font-semibold py-2 rounded-lg hover:bg-[#a6844a] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              disabled={mutation.isPending}
-            >
-              {mutation.isPending ? "Signing In..." : "Sign In"}
-            </button>
-          </form>
-          <div className="text-sm text-center text-[#1f1f1f] mt-6">
-            Don’t have an account?{" "}
-            <Link to="/signup" className="text-[#c19a5b] hover:underline font-medium">
-              Sign Up
-            </Link>
-          </div>
+    <AuthShell
+      eyebrow="Sign in"
+      title="Welcome back"
+      subtitle="Sign in to manage your registration."
+      footer={<>New here? <Link to="/signup" className="font-semibold text-brand-deep hover:underline">Create an account</Link></>}
+    >
+      <form onSubmit={submit} noValidate className="space-y-5">
+        <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })} error={errors.email} />
+        <Field label="Password" name="password" type="password" autoComplete="current-password" placeholder="Your password" value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })} error={errors.password} />
+        <div className="-mt-2 text-right">
+          <Link to="/forgot-password" className="text-sm font-semibold text-brand-deep hover:underline">Forgot password?</Link>
         </div>
-      </div>
-    </>
+        <Button type="submit" variant="brand" size="lg" className="w-full" disabled={mutation.isPending}>
+          {mutation.isPending ? "Signing in..." : "Sign in"}
+        </Button>
+      </form>
+      <SsoButton />
+    </AuthShell>
   );
-};
-
-export default SignIn;
+}

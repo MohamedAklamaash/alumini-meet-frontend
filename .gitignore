@@ -25,4 +25,11 @@ dist-ssr
 
 .env
 .env.*
+!.env.example
 yarn.lock
+
+.env
+.env.local
+
+# Full-size source photos (kept locally, optimized copies live in src/assets/optimized)
+/originals/

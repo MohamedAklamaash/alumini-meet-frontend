@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  Table,
   TableBody,
   TableCaption,
   TableCell,
@@ -8,70 +7,74 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
-/**
- * Column definition supporting optional custom cell rendering.
- */
 export interface Column<T = any> {
-  /**
-   * Key in the row data to display
-   */
   field: keyof T;
-  /**
-   * Column header label
-   */
   headerName: string;
-  /**
-   * Optional custom renderer: receives cell value and full row
-   */
   cellRenderer?: (value: T[keyof T], row: T) => React.ReactNode;
 }
 
 interface GenericTableProps<T> {
   data: T[];
   columns: Column<T>[];
-  caption?: string;
+  caption: string;
+  emptyMessage?: string;
+  className?: string;
 }
 
-/**
- * A generic table component that renders arbitrary data with optional custom cell renderers.
- */
-function GenericTable<T>({ data, columns, caption }: GenericTableProps<T>) {
+function GenericTable<T>({ data, columns, caption, emptyMessage = "Nothing to show yet.", className }: GenericTableProps<T>) {
   return (
-    <Table>
-      {caption && <TableCaption>{caption}</TableCaption>}
-      <TableHeader>
-        <TableRow>
-          {columns.map((col) => (
-            <TableHead key={String(col.field)}>{col.headerName}</TableHead>
-          ))}
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {data.length > 0 ? (
-          data.map((row, rowIndex) => (
-            <TableRow key={rowIndex}>
-              {columns.map((col) => {
-                const rawValue = row[col.field];
-                return (
-                  <TableCell key={String(col.field)}>
-                    {col.cellRenderer
-                      ? (col.cellRenderer(rawValue, row) as React.ReactNode)
-                      : (rawValue as React.ReactNode) ?? "-"}
-                  </TableCell>
-                );
-              })}
-            </TableRow>
-          ))
-        ) : (
-          <TableRow>
-            <TableCell colSpan={columns.length as number} className="text-center">
-              No data available
-            </TableCell>
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={caption}
+      className={cn(
+        "max-w-full overflow-auto rounded-xl border border-border bg-white outline-none focus-visible:ring-4 focus-visible:ring-brand/25",
+        className,
+      )}
+    >
+      <table className="w-full caption-bottom text-sm">
+        <TableCaption className="sr-only">{caption}</TableCaption>
+        <TableHeader className="sticky top-0 z-10 bg-paper-2">
+          <TableRow className="hover:bg-paper-2">
+            {columns.map((col) => (
+              <TableHead
+                key={String(col.field)}
+                scope="col"
+                className="h-11 px-4 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink-3"
+              >
+                {col.headerName}
+              </TableHead>
+            ))}
           </TableRow>
-        )}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {data.length > 0 ? (
+            data.map((row, rowIndex) => (
+              <TableRow key={rowIndex} className="hover:bg-paper/60">
+                {columns.map((col) => {
+                  const rawValue = row[col.field];
+                  return (
+                    <TableCell key={String(col.field)} className="px-4 py-3 text-ink-2">
+                      {col.cellRenderer
+                        ? col.cellRenderer(rawValue, row)
+                        : (rawValue as React.ReactNode) ?? <span className="text-ink/35">-</span>}
+                    </TableCell>
+                  );
+                })}
+              </TableRow>
+            ))
+          ) : (
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={columns.length} className="px-4 py-10 text-center text-muted-foreground">
+                {emptyMessage}
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </table>
+    </div>
   );
 }
 

@@ -3,7 +3,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                cormorant: ['Cormorant Garamond', 'serif'],
+                display: ['Instrument Serif', 'serif'],
             },
         },
     },

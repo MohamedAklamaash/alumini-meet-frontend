@@ -1,111 +1,99 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { useApi } from "@/apis/useApi";
-import { HttpMethod, ApiEndpoints } from "@/apis/apis.enum";
-import { VerifyOtpRequest, VerifyOtpResponse } from "@/apis/apis.interface";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { UseMutationResult } from "@tanstack/react-query";
+import type { UseMutationResult } from "@tanstack/react-query";
+import { useApi } from "@/apis/useApi";
+import { ApiEndpoints, HttpMethod } from "@/apis/apis.enum";
+import type { VerifyOtpRequest, VerifyOtpResponse } from "@/apis/apis.interface";
 import { localStorageService } from "@/services/localStorage.service";
+import { toastApiError } from "@/lib/apiError";
+import AuthShell from "@/components/shared/AuthShell";
+import { Field } from "@/components/shared/Field";
+import { Button } from "@/components/ui/button";
 
-const VerifyOtp = () => {
-    const navigate = useNavigate();
-    const [formData, setFormData] = useState<VerifyOtpRequest>({
-        email: "",
-        otp: "",
+const OTP_LENGTH = 6;
+
+export default function VerifyOtp() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [otp, setOtp] = useState("");
+  const [error, setError] = useState<string>();
+
+  useEffect(() => {
+    const stored = localStorageService.getItem<string>("email");
+    if (!stored) {
+      toast.error("Start by creating an account.");
+      navigate("/signup", { replace: true });
+      return;
+    }
+    setEmail(stored);
+  }, [navigate]);
+
+  const mutation = useApi<VerifyOtpResponse, VerifyOtpRequest>(HttpMethod.PUT, false, "verify-otp", {
+    url: ApiEndpoints.VERIFY_OTP,
+  }) as UseMutationResult<VerifyOtpResponse, Error, VerifyOtpRequest, unknown>;
+
+  const resend = useApi<{ message: string }, { email: string }>(HttpMethod.POST, false, "resend-otp", {
+    url: ApiEndpoints.RESEND_OTP,
+  }) as UseMutationResult<{ message: string }, Error, { email: string }, unknown>;
+
+  const sendAgain = () =>
+    resend.mutate({ email }, {
+      onSuccess: () => toast.success("A new code is on its way."),
+      onError: (err) => toastApiError(err),
     });
 
-    useEffect(() => {
-        const storedEmail = localStorageService.getItem<string>("email");
-        if (storedEmail) {
-            setFormData((prev) => ({ ...prev, email: storedEmail }));
-        } else {
-            toast.error("No email found! Redirecting to Sign Up...");
-            navigate("/signup");
-        }
-    }, [navigate]);
-
-    const mutation = useApi<VerifyOtpResponse, VerifyOtpRequest>(
-        HttpMethod.PUT,
-        false,
-        "verify-otp",
-        { url: ApiEndpoints.VERIFY_OTP }
-    ) as UseMutationResult<VerifyOtpResponse, Error, VerifyOtpRequest, unknown>;
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setFormData((prev) => ({ ...prev, otp: e.target.value }));
-    };
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-
-        if (formData.otp.length !== 4) {
-            toast.error("OTP must be a 4-digit number.");
-            return;
-        }
-
-        mutation.mutate(formData, {
-            onSuccess: (data) => {
-                localStorageService.removeItem("email");
-                toast.success(data.message || "OTP Verified. Redirecting to Sign In...");
-                navigate("/signin");
-            },
-            onError: (error: any) => {
-                if (error.response?.status === 401) {
-                    toast.error("Invalid OTP. Please try again.");
-                } else {
-                    toast.error("Something went wrong. Try again.");
-                }
-            },
-        });
-    };
-
-    return (
-        <div className="min-h-screen flex items-center justify-center bg-[#f9f5ef] px-4">
-            <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-                <h2 className="text-3xl font-bold text-center text-[#c19a5b] mb-8">
-                    Verify Your OTP 🔐
-                </h2>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="space-y-2">
-                        <label htmlFor="email" className="block text-sm font-medium text-[#1f1f1f]">
-                            Email Address
-                        </label>
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            value={formData.email}
-                            readOnly
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 bg-gray-100 text-[#1f1f1f] cursor-not-allowed"
-                        />
-                    </div>
-                    <div className="space-y-2">
-                        <label htmlFor="otp" className="block text-sm font-medium text-[#1f1f1f]">
-                            Enter OTP
-                        </label>
-                        <input
-                            id="otp"
-                            name="otp"
-                            type="text"
-                            maxLength={4}
-                            placeholder="4-digit OTP"
-                            value={formData.otp}
-                            onChange={handleChange}
-                            required
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#c19a5b] text-[#1f1f1f] placeholder-gray-400"
-                        />
-                    </div>
-                    <button
-                        type="submit"
-                        className="w-full bg-[#c19a5b] text-white font-semibold py-2 rounded-lg hover:bg-[#a6844a] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={mutation.isPending}
-                    >
-                        {mutation.isPending ? "Verifying..." : "Verify OTP"}
-                    </button>
-                </form>
-            </div>
-        </div>
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (otp.length !== OTP_LENGTH) {
+      setError(`Enter the ${OTP_LENGTH}-digit code`);
+      return;
+    }
+    setError(undefined);
+    mutation.mutate(
+      { email, otp },
+      {
+        onSuccess: () => {
+          localStorageService.removeItem("email");
+          toast.success("Email verified. Please sign in.");
+          navigate("/signin");
+        },
+        onError: (err) => toastApiError(err, { "Invalid OTP": "That code is not right. Check the email and try again." }),
+      },
     );
-};
+  };
 
-export default VerifyOtp;
+  return (
+    <AuthShell
+      eyebrow="Verify"
+      title="Check your inbox"
+      subtitle={email ? `We sent a ${OTP_LENGTH}-digit code to ${email}.` : undefined}
+      footer={
+        <>
+          No code?{" "}
+          <button type="button" onClick={sendAgain} disabled={resend.isPending} className="font-semibold text-brand-deep hover:underline disabled:opacity-50">
+            Send a new one
+          </button>
+          {" "}or <Link to="/signup" className="font-semibold text-brand-deep hover:underline">start again</Link>
+        </>
+      }
+    >
+      <form onSubmit={submit} noValidate className="space-y-5">
+        <Field
+          label="Verification code"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={OTP_LENGTH}
+          placeholder="000000"
+          value={otp}
+          onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+          error={error}
+          className="text-center font-mono text-2xl tracking-[0.6em]"
+        />
+        <Button type="submit" variant="brand" size="lg" className="w-full" disabled={mutation.isPending}>
+          {mutation.isPending ? "Verifying..." : "Verify and continue"}
+        </Button>
+      </form>
+    </AuthShell>
+  );
+}

@@ -2,12 +2,92 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/Blue Logo1 copy.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alumni Meet</title>
+    <title>Alumni Meet 2027 | PSG College of Technology | 25 Years of Software Engineering</title>
+    <meta name="description" content="Alumni Meet at PSG College of Technology, Coimbatore from 17 to 19 July 2027, with a special celebration of 25 years of Software Engineering. Register to reunite with your batch." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#1b1a1d" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alumni Meet" />
+    <meta property="og:title" content="Alumni Meet 2027: 25 Years of Software Engineering" />
+    <meta property="og:description" content="One campus, every batch, one day. Join PSG College of Technology alumni from 17 to 19 July 2027." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alumni Meet 2027: 25 Years of Software Engineering" />
+    <meta name="twitter:description" content="One campus, every batch, one day. Join PSG College of Technology alumni from 17 to 19 July 2027." />
+    <meta name="twitter:image" content="__SITE_URL__/og.jpg" />
+
+    <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Alumni Meet 2027: 25 Years of Software Engineering",
+        "description": "Alumni reunion at PSG College of Technology with a special celebration of 25 years of the Software Engineering programme.",
+        "startDate": "2027-07-17T11:00:00+05:30",
+        "endDate": "2027-07-19T12:00:00+05:30",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "PSG College of Technology",
+          "address": { "@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN" }
+        },
+        "image": ["__SITE_URL__/og.jpg"],
+        "organizer": { "@type": "Organization", "name": "Department of Applied Mathematics and Computational Sciences, PSG College of Technology" },
+        "offers": { "@type": "Offer", "url": "__SITE_URL__/signup", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock" }
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var force = location.search.indexOf("intro=1") !== -1;
+          var skip = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent) || sessionStorage.getItem("intro-seen") === "1";
+          if (force || !skip) document.documentElement.setAttribute("data-intro", "1");
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html { background: #1b1a1d; }
+      body { margin: 0; background: #1b1a1d; color: #f7f5f2; font-family: "Figtree Variable", system-ui, sans-serif; }
+      .shell { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(20px, 6vw, 96px); }
+      .shell h1 { font-family: "Fraunces Variable", Georgia, serif; font-weight: 380; font-size: clamp(4rem, 14vw, 11rem); line-height: .9; margin: 0; letter-spacing: -0.02em; }
+      .shell p { max-width: 34rem; font-size: 1.125rem; line-height: 1.6; opacity: .8; }
+      .shell-intro { display: none; }
+      html[data-intro="1"] .shell { align-items: center; padding: 0; text-align: center; background: radial-gradient(ellipse at center, rgba(217,115,126,.14), transparent 60%); }
+      html[data-intro="1"] .shell-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      html[data-intro="1"] .shell-intro { display: block; }
+      .shell-intro .label { margin: 0; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; opacity: .6; }
+      .shell-intro .num { margin: 0; font-family: "Fraunces Variable", Georgia, serif; font-weight: 380; font-size: clamp(6rem, 20vw, 14rem); line-height: .9; color: #d9737e; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+      .shell-intro .years { margin: 0; font-family: "Fraunces Variable", Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 3vw, 1.875rem); opacity: .8; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="shell">
+        <div class="shell-copy">
+          <p>PSG College of Technology / 17 to 19 July 2027</p>
+          <h1>Alumni Meet</h1>
+          <p>Every batch, one campus, one day. This year we also celebrate 25 years of Software Engineering. Venue: PSG College of Technology, Coimbatore.</p>
+          <p><a href="/signup" style="color:#d9737e">Reserve your seat</a></p>
+        </div>
+        <div class="shell-intro" aria-hidden="true">
+          <p class="label">Alumni Meet</p>
+          <p class="num">00</p>
+          <p class="years">years of Software Engineering</p>
+        </div>
+      </main>
+    </div>
+    <noscript>Alumni Meet needs JavaScript for registration. Event: 17 to 19 July 2027, PSG College of Technology, Coimbatore.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
