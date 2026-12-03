@@ -174,7 +174,7 @@ export default function ProfileSections({ profile: p }: { profile: MyProfile }) 
           <>
             <Combobox label="Course" value={v.course} onChange={set("course")} options={courseOptions} placeholder="Search your course" error={e.course} />
             <Combobox label="Graduation year" value={v.gradyear} onChange={set("gradyear")} options={yearOptions} placeholder="Search a year" error={e.gradyear} />
-            <Field label="Roll number (optional)" value={v.rollno} onChange={(ev) => set("rollno")(ev.target.value)} placeholder="e.g. 21MX01" hint="Leave it blank if you do not remember it." autoComplete="off" />
+            <Field label="Roll number (optional)" value={v.rollno} onChange={(ev) => set("rollno")(ev.target.value)} placeholder="e.g. 21MX01" autoComplete="off" />
           </>
         )}
       />

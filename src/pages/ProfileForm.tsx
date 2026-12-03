@@ -193,7 +193,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
                     <Combobox label="Graduation year" placeholder="Search a year" value={form.gradyear} onChange={update("gradyear")} options={yearOptions} error={errors.gradyear} />
                   </div>
                   <div data-field="rollno">
-                    <Field label="Roll number (optional)" placeholder="e.g. 21MX01" hint="Leave it blank if you do not remember it. You can add it later." autoComplete="off" value={form.rollno} onChange={onInput("rollno")} error={errors.rollno} />
+                    <Field label="Roll number (optional)" placeholder="e.g. 21MX01" autoComplete="off" value={form.rollno} onChange={onInput("rollno")} error={errors.rollno} />
                   </div>
                 </>
               ) : (
