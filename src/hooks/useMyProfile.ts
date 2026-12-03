@@ -8,7 +8,6 @@ export interface MyProfile {
   role: "USER" | "STAFF" | "SUPERUSER";
   isCompleted: boolean;
   registeredOn: string;
-  rollNumber: string | null;
   phoneNumber: string | null;
   designation: string | null;
   graduationYear: number | null;

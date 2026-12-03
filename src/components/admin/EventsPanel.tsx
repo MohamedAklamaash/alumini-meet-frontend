@@ -54,7 +54,6 @@ function Participants({ event }: { event: AdminEvent }) {
   const columns: Column<Participant>[] = [
     { header: "Name", cell: (p) => p.user.profile?.name, className: "font-semibold" },
     { header: "Email", cell: (p) => p.user.email },
-    { header: "Roll no", cell: (p) => p.user.profile?.rollNumber },
     { header: "Phone", cell: (p) => p.user.profile?.phoneNumber, className: "whitespace-nowrap" },
     ...(withSong ? [{ header: "Song", cell: (p: Participant) => p.songPreference }] : []),
     { header: "Registered", cell: (p) => day(p.createdAt), className: "whitespace-nowrap" },
@@ -69,7 +68,7 @@ function Participants({ event }: { event: AdminEvent }) {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Name, email, roll number, phone"
+            placeholder="Name, email, phone"
             autoComplete="off"
           />
         </div>

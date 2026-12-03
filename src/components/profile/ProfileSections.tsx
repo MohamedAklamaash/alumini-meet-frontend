@@ -30,7 +30,6 @@ const ghost = "border-ink/20 bg-white text-ink hover:bg-paper-2 hover:text-ink";
 const valuesOf = (p: MyProfile): Values => ({
   course: p.course ?? "",
   gradyear: String(p.graduationYear ?? Math.min(new Date().getFullYear(), LAST_YEAR)),
-  rollno: p.rollNumber ?? "",
   phonenumber: p.phoneNumber ?? "",
   addr: p.address ?? "",
   designation: p.designation ?? "",
@@ -164,17 +163,15 @@ export default function ProfileSections({ profile: p }: { profile: MyProfile }) 
       <Section
         profile={p}
         title="Your batch"
-        keys={["course", "gradyear", "rollno"]}
+        keys={["course", "gradyear"]}
         rows={[
           { label: "Course", value: p.course ? COURSE_LABELS[p.course] ?? p.course : undefined },
           { label: "Graduation year", value: text(p.graduationYear) },
-          { label: "Roll number", value: text(p.rollNumber) },
         ]}
         fields={(v, set, e) => (
           <>
             <Combobox label="Course" value={v.course} onChange={set("course")} options={courseOptions} placeholder="Search your course" error={e.course} />
             <Combobox label="Graduation year" value={v.gradyear} onChange={set("gradyear")} options={yearOptions} placeholder="Search a year" error={e.gradyear} />
-            <Field label="Roll number (optional)" value={v.rollno} onChange={(ev) => set("rollno")(ev.target.value)} placeholder="e.g. 21MX01" autoComplete="off" />
           </>
         )}
       />

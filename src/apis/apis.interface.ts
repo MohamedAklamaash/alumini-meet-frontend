@@ -33,7 +33,6 @@ export interface SignupResponse {
         name: string;
         email: string;
         gender: string;
-        rollNumber: string;
         phoneNumber: string;
         designation: string;
         graduationYear: number;
@@ -92,7 +91,6 @@ export interface ProfileUpdateRequest {
     designation: string;
     gender: string;
     gradyear: number;
-    rollno?: string;
     phonenumber: string;
 }
 
@@ -178,7 +176,6 @@ export interface UserProfileResponse {
         sub: string;
         email: string;
         name: string;
-        rollno: string;
         role: string;
         iat: number;
         exp: number;
@@ -216,7 +213,6 @@ export interface AllUsersResponse {
     profile: {
         name: string;
         gender: string | null;
-        rollNumber: string | null;
         phoneNumber: string | null;
         designation: string | null;
         graduationYear: number | null;

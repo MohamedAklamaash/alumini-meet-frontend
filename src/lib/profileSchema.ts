@@ -6,7 +6,6 @@ import { isValidPhone } from "@/lib/phone";
 export const profileSchema = z.object({
   course: z.nativeEnum(Course, { errorMap: () => ({ message: "Choose your course" }) }),
   gradyear: z.number({ invalid_type_error: "Choose your graduation year" }).int().min(FIRST_YEAR, "Enter a valid year").max(LAST_YEAR, "Enter a valid year"),
-  rollno: z.string().trim().optional(),
   phonenumber: z.string().refine(isValidPhone, "Enter a valid phone number for the selected country"),
   gender: z.nativeEnum(Gender, { errorMap: () => ({ message: "Choose an option" }) }),
   foodPreference: z.nativeEnum(FoodPreference, { errorMap: () => ({ message: "Choose a food preference" }) }),

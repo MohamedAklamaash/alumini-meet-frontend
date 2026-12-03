@@ -35,7 +35,6 @@ const COLUMNS: Column<AdminUser>[] = [
   },
   { header: "Course", cell: (u) => u.profile?.course && courseLabel(u.profile.course) },
   { header: "Year", cell: (u) => u.profile?.graduationYear },
-  { header: "Roll no", cell: (u) => u.profile?.rollNumber },
   { header: "Phone", cell: (u) => u.profile?.phoneNumber, className: "whitespace-nowrap" },
   { header: "Gender", cell: (u) => genderLabel(u.profile?.gender) },
   { header: "Designation", cell: (u) => u.profile?.designation },
@@ -93,7 +92,7 @@ export default function UsersPanel() {
         type="search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Name, email, roll number, phone, designation, city"
+        placeholder="Name, email, phone, designation, city"
         autoComplete="off"
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

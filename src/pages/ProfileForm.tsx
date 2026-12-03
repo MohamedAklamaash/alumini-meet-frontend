@@ -27,7 +27,7 @@ import SuccessMark from "@/components/profile/SuccessMark";
 
 const schema = profileSchema;
 
-const stepFields = [["course", "gradyear", "rollno"], ["phonenumber", "addr", "designation", "gender", "foodPreference"]] as const;
+const stepFields = [["course", "gradyear"], ["phonenumber", "addr", "designation", "gender", "foodPreference"]] as const;
 const stepTitles = ["Your batch", "Reunion details"];
 const genderChoices = Object.values(Gender).map((g) => ({ value: g, label: GENDER_LABELS[g] }));
 const foodChoices = [
@@ -44,7 +44,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const initialForm = (p?: MyProfile): Form => ({
   course: p?.course ?? "",
   gradyear: String(p?.graduationYear ?? Math.min(new Date().getFullYear(), LAST_YEAR)),
-  rollno: p?.rollNumber ?? "",
   phonenumber: p?.phoneNumber ?? "",
   addr: p?.address ?? "",
   designation: p?.designation ?? "",
@@ -191,9 +190,6 @@ function Wizard({ profile }: { profile?: MyProfile }) {
                   </div>
                   <div data-field="gradyear">
                     <Combobox label="Graduation year" placeholder="Search a year" value={form.gradyear} onChange={update("gradyear")} options={yearOptions} error={errors.gradyear} />
-                  </div>
-                  <div data-field="rollno">
-                    <Field label="Roll number (optional)" placeholder="e.g. 21MX01" autoComplete="off" value={form.rollno} onChange={onInput("rollno")} error={errors.rollno} />
                   </div>
                 </>
               ) : (

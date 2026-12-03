@@ -46,9 +46,9 @@ export const genderLabel = (gender: string | null | undefined) => (gender ? (GEN
 
 export const day = (iso: string) => format(new Date(iso), "d MMM yyyy");
 
-export const USER_HEADER = ["Name", "Email", "Course", "Phone", "Graduation year", "Roll number", "Gender", "Designation", "Address", "Food preference", "Profile", "Registered on"];
+export const USER_HEADER = ["Name", "Email", "Course", "Phone", "Graduation year", "Gender", "Designation", "Address", "Food preference", "Profile", "Registered on"];
 
 export const userSheetRow = (u: AdminUser) => [
-  u.profile?.name, u.email, courseLabel(u.profile?.course), u.profile?.phoneNumber, u.profile?.graduationYear, u.profile?.rollNumber,
+  u.profile?.name, u.email, courseLabel(u.profile?.course), u.profile?.phoneNumber, u.profile?.graduationYear,
   genderLabel(u.profile?.gender), u.profile?.designation, u.profile?.address, foodLabel(u.foodPreference), u.isCompleted ? "Complete" : "Incomplete", day(u.createdAt),
 ];

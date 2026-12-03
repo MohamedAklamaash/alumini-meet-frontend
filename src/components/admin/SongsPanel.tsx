@@ -47,7 +47,6 @@ const ALL: Column<SongSuggestion>[] = [
   { header: "Event", cell: (s) => eventLabel(s.event.eventName) },
   { header: "Suggested by", cell: (s) => s.user.profile?.name },
   { header: "Email", cell: (s) => s.user.email },
-  { header: "Roll no", cell: (s) => s.user.profile?.rollNumber },
   { header: "Phone", cell: (s) => s.user.profile?.phoneNumber, className: "whitespace-nowrap" },
   { header: "Added", cell: (s) => day(s.createdAt), className: "whitespace-nowrap" },
 ];

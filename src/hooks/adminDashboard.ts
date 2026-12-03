@@ -25,7 +25,7 @@ export interface Summary {
 
 export interface PersonRef {
     email: string;
-    profile: { name: string; rollNumber: string | null; phoneNumber: string | null } | null;
+    profile: { name: string; phoneNumber: string | null } | null;
 }
 
 export interface AdminUser {
@@ -37,7 +37,6 @@ export interface AdminUser {
     profile: {
         name: string;
         gender: string | null;
-        rollNumber: string | null;
         phoneNumber: string | null;
         designation: string | null;
         graduationYear: number | null;
