@@ -92,7 +92,7 @@ export interface ProfileUpdateRequest {
     designation: string;
     gender: string;
     gradyear: number;
-    rollno: string;
+    rollno?: string;
     phonenumber: string;
 }
 

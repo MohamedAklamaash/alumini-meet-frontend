@@ -1,56 +1,25 @@
-import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Pencil } from "lucide-react";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import type { MyProfile } from "@/hooks/useMyProfile";
-import { COURSE_LABELS, FOOD_LABELS, GENDER_LABELS } from "@/lib/options";
 import { displayName, initials } from "@/lib/names";
 import AppHeader from "@/components/shared/AppHeader";
-import InfoCard from "@/components/profile/InfoCard";
-import type { InfoRow } from "@/components/profile/InfoCard";
+import ProfileSections from "@/components/profile/ProfileSections";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const roleLabel: Record<string, string> = { USER: "Alumnus", STAFF: "Organiser", SUPERUSER: "Admin" };
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const present = (v: string | number | null | undefined) => (v === null || v === undefined || String(v).trim() === "" || v === "null" ? undefined : String(v));
+const present = (v: string | number | null | undefined) => (v === null || v === undefined || String(v).trim() === "" || v === "null" ? false : true);
 
-function sections(p: MyProfile): { title: string; rows: InfoRow[] }[] {
-  return [
-    {
-      title: "Your batch",
-      rows: [
-        { label: "Course", value: p.course ? COURSE_LABELS[p.course] ?? p.course : undefined },
-        { label: "Graduation year", value: present(p.graduationYear) },
-        { label: "Roll number", value: present(p.rollNumber) },
-      ],
-    },
-    {
-      title: "Contact",
-      rows: [
-        { label: "Phone", value: present(p.phoneNumber) },
-        { label: "City", value: present(p.address) },
-        { label: "Designation", value: present(p.designation) },
-      ],
-    },
-    {
-      title: "Reunion preferences",
-      rows: [
-        { label: "Food", value: p.foodPreference ? FOOD_LABELS[p.foodPreference] ?? p.foodPreference : undefined },
-        { label: "Gender", value: p.gender ? GENDER_LABELS[p.gender] ?? p.gender : undefined },
-      ],
-    },
-  ];
-}
+const requiredFilled = (p: MyProfile) =>
+  [p.course, p.graduationYear, p.phoneNumber, p.address, p.designation, p.foodPreference, p.gender].filter(present).length;
 
 export default function Profile() {
   const query = useMyProfile();
   const reduce = useReducedMotion();
   const profile = query.data;
-  const groups = profile ? sections(profile) : [];
-  const rows = groups.flatMap((g) => g.rows);
-  const percent = rows.length ? Math.round((rows.filter((r) => r.value).length / rows.length) * 100) : 0;
+  const percent = profile ? Math.round((requiredFilled(profile) / 7) * 100) : 0;
   const registered = profile?.registeredOn
     ? new Date(profile.registeredOn).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
     : null;
@@ -100,9 +69,6 @@ export default function Profile() {
                   <p className="mt-1 break-all text-paper/70">{profile.email}</p>
                   {registered && <p className="mt-1 text-sm text-paper/50">Registered on {registered}</p>}
                 </div>
-                <Button asChild variant="brand" size="lg" className="self-start sm:self-center">
-                  <Link to="/profile-update"><Pencil /> Edit details</Link>
-                </Button>
               </div>
             </motion.section>
 
@@ -131,20 +97,12 @@ export default function Profile() {
                   transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
                 />
               </div>
-              {percent < 100 && (
-                <Link to="/profile-update" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline">
-                  Finish your profile <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              )}
+              {percent < 100 && <p className="mt-4 text-sm font-semibold text-brand-deep">Use Edit or Add on the cards below to fill in what is missing.</p>}
             </motion.section>
 
-            <div className="mt-5 grid gap-5 md:grid-cols-3">
-              {groups.map((g, i) => (
-                <motion.div key={g.title} {...enter(i + 2)}>
-                  <InfoCard title={g.title} rows={g.rows} />
-                </motion.div>
-              ))}
-            </div>
+            <motion.div {...enter(2)} className="mt-5 grid gap-5 md:grid-cols-3">
+              <ProfileSections profile={profile} />
+            </motion.div>
           </>
         )}
       </main>

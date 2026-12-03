@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type ComboOption = { value: string; label: string };
+export type ComboOption = { value: string; label: string; short?: string };
 
 type Props = {
   label: string;
@@ -105,7 +105,7 @@ export default function Combobox({ label, value, onChange, options: given, place
           aria-invalid={error ? true : undefined}
           autoComplete="off"
           readOnly={!searchable}
-          value={open && searchable ? query : selected?.label ?? ""}
+          value={open && searchable ? query : selected?.short ?? selected?.label ?? ""}
           placeholder={open && searchable ? "Type to search" : placeholder}
           onFocus={openList}
           onClick={() => !open && openList()}

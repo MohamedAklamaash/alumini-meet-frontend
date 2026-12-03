@@ -96,7 +96,6 @@ export default function AppHeader() {
                   </div>
                   <div className="border-t border-white/10 pt-1">
                     <NavLink to="/profile" role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-paper/85 hover:bg-white/10"><User className="size-4" aria-hidden /> Your profile</NavLink>
-                    <NavLink to="/profile-update" role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-paper/85 hover:bg-white/10"><CalendarDays className="size-4" aria-hidden /> Update details</NavLink>
                     <button role="menuitem" onClick={signOut} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-paper/85 hover:bg-white/10"><LogOut className="size-4" aria-hidden /> Sign out</button>
                   </div>
                 </motion.div>

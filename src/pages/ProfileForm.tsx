@@ -2,21 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
-import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import type { UseMutationResult } from "@tanstack/react-query";
 import { useApi } from "@/apis/useApi";
 import { ApiEndpoints, HttpMethod } from "@/apis/apis.enum";
-import { Course, FoodPreference, Gender } from "@/apis/apis.interface";
+import { FoodPreference, Gender } from "@/apis/apis.interface";
 import type { ProfileUpdateRequest, ProfileUpdateResponse } from "@/apis/apis.interface";
 import { toastApiError } from "@/lib/apiError";
-import { FIRST_YEAR, FOOD_LABELS, GENDER_LABELS, LAST_YEAR, courseOptions, yearOptions } from "@/lib/options";
+import { FOOD_LABELS, GENDER_LABELS, LAST_YEAR, courseOptions, yearOptions } from "@/lib/options";
+import { profileSchema } from "@/lib/profileSchema";
 import { firstName } from "@/lib/names";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import type { MyProfile } from "@/hooks/useMyProfile";
 import AuthShell from "@/components/shared/AuthShell";
 import Combobox from "@/components/shared/Combobox";
 import { Field } from "@/components/shared/Field";
+import PhoneField from "@/components/profile/PhoneField";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CardChoice, SegmentedChoice } from "@/components/profile/Choices";
@@ -24,16 +25,7 @@ import StepProgress from "@/components/profile/StepProgress";
 import SuccessMark from "@/components/profile/SuccessMark";
 
 
-const schema = z.object({
-  course: z.nativeEnum(Course, { errorMap: () => ({ message: "Choose your course" }) }),
-  gradyear: z.number({ invalid_type_error: "Choose your graduation year" }).int().min(FIRST_YEAR, "Enter a valid year").max(LAST_YEAR, "Enter a valid year"),
-  rollno: z.string().trim().min(1, "Enter your roll number"),
-  phonenumber: z.string().regex(/^\+?[1-9]\d{7,14}$/, "Enter a valid phone number, like +919876543210"),
-  gender: z.nativeEnum(Gender, { errorMap: () => ({ message: "Choose an option" }) }),
-  foodPreference: z.nativeEnum(FoodPreference, { errorMap: () => ({ message: "Choose a food preference" }) }),
-  designation: z.string().trim().min(1, "Tell us what you do"),
-  addr: z.string().trim().min(1, "Enter your city"),
-});
+const schema = profileSchema;
 
 const stepFields = [["course", "gradyear", "rollno"], ["phonenumber", "addr", "designation", "gender", "foodPreference"]] as const;
 const stepTitles = ["Your batch", "Reunion details"];
@@ -90,7 +82,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
   const [direction, setDirection] = useState(1);
   const [done, setDone] = useState(false);
   const stepRef = useRef<HTMLDivElement>(null);
-  const destination = editing ? "/profile" : "/dashboard";
+  const destination = "/dashboard";
   const name = firstName(profile?.name);
 
   const mutation = useApi<ProfileUpdateResponse, ProfileUpdateRequest>(HttpMethod.PUT, true, "updateProfile", {
@@ -164,7 +156,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
         <div role="status" className="flex flex-col items-start gap-6">
           <SuccessMark />
           <Button variant="brand" size="lg" onClick={() => navigate(destination)}>
-            {editing ? "Back to profile" : "Continue to dashboard"} <ArrowRight />
+            Continue to dashboard <ArrowRight />
           </Button>
         </div>
       </AuthShell>
@@ -201,14 +193,14 @@ function Wizard({ profile }: { profile?: MyProfile }) {
                     <Combobox label="Graduation year" placeholder="Search a year" value={form.gradyear} onChange={update("gradyear")} options={yearOptions} error={errors.gradyear} />
                   </div>
                   <div data-field="rollno">
-                    <Field label="Roll number" placeholder="e.g. 21MX01" autoComplete="off" value={form.rollno} onChange={onInput("rollno")} error={errors.rollno} />
+                    <Field label="Roll number (optional)" placeholder="e.g. 21MX01" hint="Leave it blank if you do not remember it. You can add it later." autoComplete="off" value={form.rollno} onChange={onInput("rollno")} error={errors.rollno} />
                   </div>
                 </>
               ) : (
                 <>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div data-field="phonenumber">
-                      <Field label="Phone number" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" value={form.phonenumber} onChange={onInput("phonenumber")} error={errors.phonenumber} />
+                      <PhoneField value={form.phonenumber} onChange={update("phonenumber")} error={errors.phonenumber} />
                     </div>
                     <div data-field="addr">
                       <Field label="City" autoComplete="address-level2" placeholder="Where you live now" value={form.addr} onChange={onInput("addr")} error={errors.addr} />

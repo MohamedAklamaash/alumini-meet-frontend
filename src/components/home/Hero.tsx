@@ -69,7 +69,6 @@ export default function Hero({ ready }: { ready: boolean }) {
                 transition={{ duration: 1.1, delay: 0.2 + i * 0.12, ease }}
               >
                 {w}
-                {i === 1 && <span className="text-paper">.</span>}
               </motion.span>
             </span>
           ))}
