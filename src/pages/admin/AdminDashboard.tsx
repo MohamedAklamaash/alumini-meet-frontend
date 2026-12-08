@@ -39,26 +39,26 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-paper">
       <AppHeader />
-      <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
+      <main className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-14">
         {forbidden ? (
           <OrganisersOnly />
         ) : (
           <>
-            <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <header className="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-8 sm:gap-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand-deep">Organiser</p>
-                <h1 className="mt-2 font-display text-5xl leading-[0.95] text-ink sm:text-7xl">
+                <h1 className="mt-1 font-display text-4xl leading-[0.95] text-ink sm:mt-2 sm:text-7xl">
                   Admin <span className="italic text-brand-deep">dashboard</span>
                 </h1>
               </div>
-              <Button onClick={downloadAll} disabled={exporting} size="lg" variant="default">
+              <Button onClick={downloadAll} disabled={exporting} size="lg" variant="default" className="h-11 sm:h-12">
                 <Download aria-hidden /> {exporting ? "Preparing..." : "Download all (Excel)"}
               </Button>
             </header>
 
             <SummaryStrip />
 
-            <Tabs defaultValue="users" className="mt-10 gap-6">
+            <Tabs defaultValue="users" className="mt-4 gap-4 sm:mt-10 sm:gap-6">
               <TabsList className="h-auto max-w-full justify-start gap-1 overflow-x-auto rounded-full bg-paper-2 p-1">
                 <TabsTrigger value="users" className={tabTrigger}>Alumni</TabsTrigger>
                 <TabsTrigger value="events" className={tabTrigger}>Events</TabsTrigger>

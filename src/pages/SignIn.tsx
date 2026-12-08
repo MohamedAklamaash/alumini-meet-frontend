@@ -66,12 +66,12 @@ export default function SignIn() {
       subtitle="Sign in to manage your registration."
       footer={<>New here? <Link to="/signup" className="font-semibold text-brand-deep hover:underline">Create an account</Link></>}
     >
-      <form onSubmit={submit} noValidate className="space-y-5">
+      <form onSubmit={submit} noValidate className="space-y-3.5 sm:space-y-5">
         <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })} error={errors.email} />
         <Field label="Password" name="password" type="password" autoComplete="current-password" placeholder="Your password" value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })} error={errors.password} />
-        <div className="-mt-2 text-right">
+        <div className="-mt-1 text-right sm:-mt-2">
           <Link to="/forgot-password" className="text-sm font-semibold text-brand-deep hover:underline">Forgot password?</Link>
         </div>
         <Button type="submit" variant="brand" size="lg" className="w-full" disabled={mutation.isPending}>

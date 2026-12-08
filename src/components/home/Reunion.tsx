@@ -4,7 +4,7 @@ import { event } from "@/content/event";
 
 export default function Reunion() {
   return (
-    <section id="reunion" className="mx-auto max-w-6xl px-5 py-32 sm:px-8 sm:py-44">
+    <section id="reunion" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-44">
       <Reveal>
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-brand-deep">01 / The reunion</p>
       </Reveal>

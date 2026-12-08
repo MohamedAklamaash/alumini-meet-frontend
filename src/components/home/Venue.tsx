@@ -5,7 +5,7 @@ import { contacts, event } from "@/content/event";
 
 export default function Venue() {
   return (
-    <section id="venue" className="border-t border-ink/10 bg-paper-2 py-28 sm:py-40">
+    <section id="venue" className="border-t border-ink/10 bg-paper-2 py-14 sm:py-40">
       <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-brand-deep">06 / Venue</p>

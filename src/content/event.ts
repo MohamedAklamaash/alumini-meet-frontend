@@ -4,6 +4,7 @@ export const event = {
   department: "Department of Applied Mathematics and Computational Sciences",
   programme: "Software Engineering",
   years: 25,
+  firstBatchYear: 2002,
   // Dates and schedule are tentative. Confirm the resort, hostel booking and dinner before launch.
   startsAt: "2027-07-17T11:00:00+05:30",
   endsAt: "2027-07-19T12:00:00+05:30",
@@ -32,14 +33,14 @@ export type Milestone = {
 export const milestones: Milestone[] = [
   {
     offset: 0,
-    title: "The first batch walks in",
-    body: "A new programme, a small cohort and a lot of unanswered questions. This is where the story starts.",
+    title: "The first batch graduates",
+    body: "In 2002 the very first batch of the programme walked out with their degrees. Everything since started with them.",
     image: "site-oldbridge",
   },
   {
     offset: 5,
-    title: "Graduates reach industry",
-    body: "Early alumni land in product companies and services firms, and the department's name starts travelling.",
+    title: "Alumni across industry",
+    body: "Five years on, graduates are in product companies and services firms, and the department's name travels with them.",
     image: "gallery-img20170630121149",
   },
   {
@@ -63,7 +64,7 @@ export const milestones: Milestone[] = [
   {
     offset: 25,
     title: "Twenty-five years, together",
-    body: "One campus, every batch, and a long overdue conversation. See you there.",
+    body: "Twenty-five years after that first batch graduated, we are back on the same campus. See you there.",
     image: "site-psg-a-block",
   },
 ];

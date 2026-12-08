@@ -3,13 +3,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function Stat({ label, value, loading }: { label: string; value: string | number | null; loading: boolean }) {
   return (
-    <div className="bg-ink-2 px-5 py-6 sm:px-7">
+    <div className="flex items-center justify-between gap-3 bg-ink-2 px-4 py-3 sm:block sm:px-7 sm:py-6">
       <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/60">{label}</dt>
-      <dd className="mt-2">
+      <dd className="sm:mt-2">
         {loading ? (
-          <Skeleton className="h-10 w-20 bg-white/10" />
+          <Skeleton className="h-8 w-16 bg-white/10 sm:h-10 sm:w-20" />
         ) : (
-          <span className="font-display text-5xl text-brand [font-variant-numeric:lining-nums]">{value ?? "-"}</span>
+          <span className="font-display text-3xl text-brand sm:text-5xl [font-variant-numeric:lining-nums]">{value ?? "-"}</span>
         )}
       </dd>
     </div>

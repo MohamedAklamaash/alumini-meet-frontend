@@ -78,7 +78,7 @@ export default function VerifyOtp() {
         </>
       }
     >
-      <form onSubmit={submit} noValidate className="space-y-5">
+      <form onSubmit={submit} noValidate className="space-y-3.5 sm:space-y-5">
         <Field
           label="Verification code"
           inputMode="numeric"

@@ -33,19 +33,19 @@ export default function Profile() {
   return (
     <div className="min-h-screen bg-paper">
       <AppHeader />
-      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+      <main className="mx-auto max-w-5xl px-4 py-5 sm:px-8 sm:py-14">
         {query.isLoading && (
-          <div className="space-y-5" aria-busy="true" aria-label="Loading your profile">
-            <Skeleton className="h-44 w-full rounded-3xl" />
-            <Skeleton className="h-20 w-full rounded-2xl" />
-            <div className="grid gap-5 md:grid-cols-3">
+          <div className="space-y-3 sm:space-y-5" aria-busy="true" aria-label="Loading your profile">
+            <Skeleton className="h-28 w-full rounded-3xl sm:h-44" />
+            <Skeleton className="h-16 w-full rounded-2xl sm:h-20" />
+            <div className="grid gap-3 sm:gap-5 md:grid-cols-3">
               {[0, 1, 2].map((i) => <Skeleton key={i} className="h-56 rounded-2xl" />)}
             </div>
           </div>
         )}
 
         {query.isError && (
-          <div role="alert" className="rounded-2xl border border-destructive/30 bg-white p-8 text-center">
+          <div role="alert" className="rounded-2xl border border-destructive/30 bg-white p-5 text-center sm:p-8">
             <p className="font-display text-2xl text-ink">We could not load your profile</p>
             <p className="mt-1 text-ink/65">Check your connection and try again.</p>
             <Button variant="brand" className="mt-5" onClick={() => query.refetch()} disabled={query.isFetching}>
@@ -56,31 +56,31 @@ export default function Profile() {
 
         {profile && (
           <>
-            <motion.section {...enter(0)} className="grain relative overflow-hidden rounded-3xl bg-ink p-6 text-paper sm:p-9">
-              <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
-                <div aria-hidden className="flex size-24 shrink-0 items-center justify-center rounded-full bg-brand font-display text-4xl text-ink sm:size-28 sm:text-5xl">
+            <motion.section {...enter(0)} className="grain relative overflow-hidden rounded-3xl bg-ink p-4 text-paper sm:p-9">
+              <div className="relative flex items-center gap-4 sm:gap-6">
+                <div aria-hidden className="flex size-16 shrink-0 items-center justify-center rounded-full bg-brand font-display text-2xl text-ink sm:size-28 sm:text-5xl">
                   {initials(profile.name)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="inline-block rounded-full bg-paper/10 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-brand">
                     {roleLabel[profile.role] ?? profile.role}
                   </span>
-                  <h1 className="mt-3 font-display text-4xl leading-tight text-paper sm:text-5xl">{displayName(profile.name)}</h1>
-                  <p className="mt-1 break-all text-paper/70">{profile.email}</p>
-                  {registered && <p className="mt-1 text-sm text-paper/50">Registered on {registered}</p>}
+                  <h1 className="mt-2 font-display text-3xl leading-tight text-paper sm:mt-3 sm:text-5xl">{displayName(profile.name)}</h1>
+                  <p className="mt-0.5 break-all text-sm text-paper/70 sm:mt-1 sm:text-base">{profile.email}</p>
+                  {registered && <p className="mt-0.5 text-sm text-paper/50 sm:mt-1">Registered on {registered}</p>}
                 </div>
               </div>
             </motion.section>
 
-            <motion.section {...enter(1)} aria-label="Profile completeness" className="mt-5 rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <motion.section {...enter(1)} aria-label="Profile completeness" className="mt-3 rounded-2xl border border-ink/10 bg-white p-4 sm:mt-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:gap-y-3">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand-deep">Profile completeness</p>
-                  <p className="mt-1 text-ink/70">
+                  <p className="mt-1 text-sm text-ink/70 sm:text-base">
                     {percent === 100 ? "Everything is filled in. Thank you." : "A complete profile helps us seat and feed you well."}
                   </p>
                 </div>
-                <p className="font-display text-4xl text-ink lining-nums">{percent}%</p>
+                <p className="font-display text-3xl text-ink lining-nums sm:text-4xl">{percent}%</p>
               </div>
               <div
                 role="progressbar"
@@ -88,7 +88,7 @@ export default function Profile() {
                 aria-valuemax={100}
                 aria-valuenow={percent}
                 aria-label="Profile completeness"
-                className="mt-4 h-2 overflow-hidden rounded-full bg-ink/10"
+                className="mt-3 h-2 overflow-hidden rounded-full bg-ink/10"
               >
                 <motion.div
                   className="h-full rounded-full bg-brand-deep"
@@ -97,10 +97,10 @@ export default function Profile() {
                   transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
                 />
               </div>
-              {percent < 100 && <p className="mt-4 text-sm font-semibold text-brand-deep">Use Edit or Add on the cards below to fill in what is missing.</p>}
+              {percent < 100 && <p className="mt-3 text-sm font-semibold text-brand-deep sm:mt-4">Use Edit or Add on the cards below to fill in what is missing.</p>}
             </motion.section>
 
-            <motion.div {...enter(2)} className="mt-5 grid gap-5 md:grid-cols-3">
+            <motion.div {...enter(2)} className="mt-3 grid gap-3 sm:mt-5 sm:gap-5 md:grid-cols-3">
               <ProfileSections profile={profile} />
             </motion.div>
           </>

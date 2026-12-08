@@ -86,7 +86,7 @@ export default function UsersPanel() {
   const data = users.data;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <Field
         label="Search"
         type="search"
@@ -95,7 +95,7 @@ export default function UsersPanel() {
         placeholder="Name, email, phone, designation, city"
         autoComplete="off"
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         <FilterSelect label="Course" value={filters.course} onChange={set("course")} options={courseOptions} />
         <FilterSelect label="Graduation year" value={filters.year} onChange={set("year")} options={years} />
         <FilterSelect

@@ -26,8 +26,8 @@ export function Field({ label, error, hint, type, className, id, ...rest }: Prop
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${fieldId}-err` : hint ? `${fieldId}-hint` : undefined}
           className={cn(
-            "h-12 w-full rounded-xl border border-border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/35 focus:border-brand-deep focus:ring-4 focus:ring-brand/25 aria-[invalid=true]:border-destructive [&::-ms-reveal]:hidden",
-            isPassword && "pr-12",
+            "h-11 w-full rounded-xl border border-border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] sm:h-12 placeholder:text-ink/35 focus:border-brand-deep focus:ring-4 focus:ring-brand/25 aria-[invalid=true]:border-destructive [&::-ms-reveal]:hidden",
+            isPassword && "pr-11 sm:pr-12",
             className,
           )}
           {...rest}
@@ -37,7 +37,7 @@ export function Field({ label, error, hint, type, className, id, ...rest }: Prop
             type="button"
             onClick={() => setShown((v) => !v)}
             aria-label={shown ? "Hide password" : "Show password"}
-            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-ink/45 transition-colors hover:text-ink"
+            className="absolute inset-y-0 right-0 flex w-11 sm:w-12 items-center justify-center text-ink/45 transition-colors hover:text-ink"
           >
             {shown ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
           </button>
@@ -46,7 +46,7 @@ export function Field({ label, error, hint, type, className, id, ...rest }: Prop
       {error ? (
         <p id={`${fieldId}-err`} className="text-sm text-destructive">{error}</p>
       ) : hint ? (
-        <p id={`${fieldId}-hint`} className="text-sm text-ink/55">{hint}</p>
+        <p id={`${fieldId}-hint`} className="text-[13px] leading-snug text-ink/55 sm:text-sm">{hint}</p>
       ) : null}
     </div>
   );
@@ -64,7 +64,7 @@ export function SelectField({ label, error, placeholder, className, id, children
         id={fieldId}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "h-12 w-full rounded-xl border border-border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] focus:border-brand-deep focus:ring-4 focus:ring-brand/25 aria-[invalid=true]:border-destructive invalid:text-ink/35",
+          "h-11 w-full rounded-xl border border-border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] sm:h-12 focus:border-brand-deep focus:ring-4 focus:ring-brand/25 aria-[invalid=true]:border-destructive invalid:text-ink/35",
           className,
         )}
         {...rest}

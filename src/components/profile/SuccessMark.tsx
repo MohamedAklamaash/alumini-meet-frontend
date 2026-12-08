@@ -7,7 +7,7 @@ export default function SuccessMark() {
       initial={reduce ? false : { scale: 0.6, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 380, damping: 22 }}
-      className="flex size-20 items-center justify-center rounded-full bg-brand text-ink"
+      className="flex size-16 items-center sm:size-20 justify-center rounded-full bg-brand text-ink"
     >
       <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <motion.path

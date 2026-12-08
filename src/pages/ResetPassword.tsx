@@ -65,7 +65,7 @@ export default function ResetPassword() {
       subtitle={email ? `Enter the code we sent to ${email}.` : undefined}
       footer={<>No code? <Link to="/forgot-password" className="font-semibold text-brand-deep hover:underline">Send another</Link></>}
     >
-      <form onSubmit={submit} noValidate className="space-y-5">
+      <form onSubmit={submit} noValidate className="space-y-3.5 sm:space-y-5">
         <Field label="Verification code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" value={form.otp}
           onChange={(e) => setForm({ ...form, otp: e.target.value.replace(/\D/g, "") })} error={errors.otp} className="text-center font-mono text-2xl tracking-[0.5em]" />
         <Field label="New password" type="password" autoComplete="new-password" placeholder="Create a password" value={form.newPassword}

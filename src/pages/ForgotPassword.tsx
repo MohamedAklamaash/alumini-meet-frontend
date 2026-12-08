@@ -44,7 +44,7 @@ export default function ForgotPassword() {
       subtitle="Enter your email and we will send you a 6-digit code."
       footer={<Link to="/signin" className="font-semibold text-brand-deep hover:underline">Back to sign in</Link>}
     >
-      <form onSubmit={submit} noValidate className="space-y-5">
+      <form onSubmit={submit} noValidate className="space-y-3.5 sm:space-y-5">
         <Field label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={error} />
         <Button type="submit" variant="brand" size="lg" className="w-full" disabled={mutation.isPending}>
           {mutation.isPending ? "Sending..." : "Send code"}

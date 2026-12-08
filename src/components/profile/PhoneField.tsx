@@ -41,7 +41,7 @@ export default function PhoneField({ value, onChange, label = "Phone number", er
           value={national}
           onChange={(e) => { const n = e.target.value.replace(/[^\d\s-]/g, ""); setNational(n); emit(country, n); }}
           className={cn(
-            "h-12 min-w-0 flex-1 rounded-xl border border-border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/35 focus:border-brand-deep focus:ring-4 focus:ring-brand/25",
+            "h-11 min-w-0 sm:h-12 flex-1 rounded-xl border border-border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/35 focus:border-brand-deep focus:ring-4 focus:ring-brand/25",
             error && "border-destructive",
           )}
         />

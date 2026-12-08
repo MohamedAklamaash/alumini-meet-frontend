@@ -71,7 +71,7 @@ export default function Signup() {
       subtitle="We will email you a code to confirm your address."
       footer={<>Already registered? <Link to="/signin" className="font-semibold text-brand-deep hover:underline">Sign in</Link></>}
     >
-      <form onSubmit={submit} noValidate className="space-y-5">
+      <form onSubmit={submit} noValidate className="space-y-3.5 sm:space-y-5">
         <Field label="Full name" autoComplete="name" placeholder="Your name" value={form.name} onChange={set("name")} error={errors.name} />
         <Field label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set("email")} error={errors.email} />
         <Field label="Password" type="password" autoComplete="new-password" placeholder="Create a password" value={form.password} onChange={set("password")}

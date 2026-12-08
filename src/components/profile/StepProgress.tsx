@@ -10,7 +10,7 @@ export default function StepProgress({ step, total, titles }: Props) {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand-deep">Step {step + 1} of {total}</p>
         <p className="text-sm text-ink/60">{titles[step]}</p>
       </div>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10" aria-hidden>
+      <div className="mt-2 h-1.5 sm:mt-3 overflow-hidden rounded-full bg-ink/10" aria-hidden>
         <motion.div
           className="h-full rounded-full bg-brand-deep"
           initial={false}

@@ -46,7 +46,7 @@ export const Home = () => {
           <Venue />
         </Suspense>
       </main>
-      <footer className="bg-ink text-paper border-t border-white/10 px-5 py-24 text-center sm:px-8">
+      <footer className="bg-ink text-paper border-t border-white/10 px-5 py-14 text-center sm:px-8 sm:py-24">
         <p className="font-display text-[clamp(3rem,10vw,8rem)] leading-none">
           See you <span className="italic text-brand">there.</span>
         </p>
@@ -54,7 +54,7 @@ export const Home = () => {
         <Link to="/signup" viewTransition className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-8 font-semibold text-ink transition-transform hover:scale-[1.04] active:scale-95">
           Register now <ArrowRight className="size-4" aria-hidden />
         </Link>
-        <p className="mt-16 text-xs uppercase tracking-[0.2em] text-paper/65">
+        <p className="mt-10 text-xs uppercase sm:mt-16 tracking-[0.2em] text-paper/65">
           &copy; {new Date().getFullYear()} {event.institution}. {event.department}.
         </p>
       </footer>

@@ -56,9 +56,9 @@ function Card({
 }) {
   const reduce = useReducedMotion();
   return (
-    <section className="h-full rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
+    <section className="h-full rounded-2xl border border-ink/10 bg-white p-4 sm:p-6">
       <div className="flex items-start justify-between gap-3">
-        <h2 className="font-display text-2xl text-ink">{title}</h2>
+        <h2 className="font-display text-xl text-ink sm:text-2xl">{title}</h2>
         {!editing && (
           <button type="button" onClick={onEdit} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-brand-deep transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-brand-deep">
             <Pencil className="size-3.5" aria-hidden /> Edit<span className="sr-only"> {title}</span>
@@ -74,7 +74,7 @@ function Card({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease }}
-            className="mt-4 space-y-5"
+            className="mt-3 space-y-4 sm:mt-4 sm:space-y-5"
             noValidate
           >
             {children}
@@ -87,7 +87,7 @@ function Card({
             </div>
           </motion.form>
         ) : (
-          <motion.dl key="view" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="mt-4 space-y-4">
+          <motion.dl key="view" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="mt-3 space-y-3 sm:mt-4 sm:space-y-4">
             {rows.map((r) => (
               <div key={r.label}>
                 <dt className="font-mono text-xs uppercase tracking-[0.18em] text-ink/55">{r.label}</dt>

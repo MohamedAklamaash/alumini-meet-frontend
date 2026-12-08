@@ -12,7 +12,7 @@ const google = (
 export default function SsoButton() {
   if (!ssoEnabled) return null;
   return (
-    <div className="mt-6">
+    <div className="mt-4 sm:mt-6">
       <div className="flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-ink/40" role="separator">
         <span className="h-px flex-1 bg-border" />
         or
@@ -21,7 +21,7 @@ export default function SsoButton() {
       <button
         type="button"
         onClick={() => startSsoLogin()}
-        className="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-full border border-border bg-white font-semibold text-ink transition-[border-color,box-shadow,transform] hover:border-brand-deep hover:shadow-md active:scale-[0.985]"
+        className="mt-4 flex h-11 w-full sm:mt-6 sm:h-12 items-center justify-center gap-3 rounded-full border border-border bg-white font-semibold text-ink transition-[border-color,box-shadow,transform] hover:border-brand-deep hover:shadow-md active:scale-[0.985]"
       >
         {google} Continue with Google
       </button>

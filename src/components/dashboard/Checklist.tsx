@@ -35,9 +35,9 @@ export default function Checklist({ steps, loading }: { steps: Step[]; loading: 
     const progress = loading ? 0 : doneCount / steps.length
 
     return (
-        <div className="rounded-3xl bg-paper p-6 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-7">
-            <div className="flex items-center gap-5">
-                <div className="relative size-16 shrink-0">
+        <div className="rounded-3xl bg-paper p-4 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-7">
+            <div className="flex items-center gap-4 sm:gap-5">
+                <div className="relative size-14 shrink-0 sm:size-16">
                     <svg viewBox="0 0 64 64" className="size-full -rotate-90" aria-hidden>
                         <circle cx="32" cy="32" r={R} fill="none" strokeWidth="6" className="stroke-ink/10" />
                         <motion.circle
@@ -60,7 +60,7 @@ export default function Checklist({ steps, loading }: { steps: Step[]; loading: 
                 </div>
                 <div>
                     <p className={cn(eyebrow, "text-brand-deep")}>Your reunion checklist</p>
-                    <p className="mt-1 font-display text-2xl leading-tight">
+                    <p className="mt-1 font-display text-xl leading-tight sm:text-2xl">
                         {allDone ? "You're all set." : "A few small steps."}
                     </p>
                 </div>
@@ -74,13 +74,13 @@ export default function Checklist({ steps, loading }: { steps: Step[]; loading: 
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.3, ease }}
-                        className="mt-5 flex items-start gap-3 rounded-2xl bg-brand/20 p-4 text-sm text-ink"
+                        className="mt-3 flex items-start gap-3 rounded-2xl bg-brand/20 p-3 sm:mt-5 sm:p-4 text-sm text-ink"
                     >
                         <PartyPopper className="mt-0.5 size-5 shrink-0 text-brand-deep" aria-hidden />
                         Profile done, activities picked. See you on 17 July.
                     </motion.p>
                 ) : (
-                    <motion.ol key="steps" exit={{ opacity: 0 }} className="mt-5 space-y-1">
+                    <motion.ol key="steps" exit={{ opacity: 0 }} className="mt-2 space-y-0 sm:mt-5 sm:space-y-1">
                         {steps.map((step, i) => (
                             <motion.li
                                 key={step.id}
@@ -108,7 +108,7 @@ export default function Checklist({ steps, loading }: { steps: Step[]; loading: 
             </AnimatePresence>
 
             {!loading && (
-                <Button variant="brand" size="lg" asChild className="mt-4 w-full">
+                <Button variant="brand" size="lg" asChild className="mt-2 w-full sm:mt-4">
                     {next ? (
                         next.to ? <Link to={next.to}>{next.cta}</Link> : <a href={next.href}>{next.cta}</a>
                     ) : (

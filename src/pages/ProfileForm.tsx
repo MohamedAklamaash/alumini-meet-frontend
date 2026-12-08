@@ -57,7 +57,7 @@ export default function ProfileForm() {
   if (profile.isLoading) {
     return (
       <AuthShell eyebrow="Your profile" title="Just a moment" wide>
-        <div className="space-y-5" aria-busy="true" aria-label="Loading your details">
+        <div className="space-y-4 sm:space-y-5" aria-busy="true" aria-label="Loading your details">
           <Skeleton className="h-2 w-full rounded-full" />
           <Skeleton className="h-12 w-full rounded-xl" />
           <Skeleton className="h-12 w-full rounded-xl" />
@@ -152,7 +152,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
   if (done) {
     return (
       <AuthShell eyebrow={editing ? "Saved" : "Welcome aboard"} title={name ? `You're all set, ${name}` : "You're all set"} subtitle={editing ? "Your details are up to date." : "We have what we need to plan your reunion."} wide>
-        <div role="status" className="flex flex-col items-start gap-6">
+        <div role="status" className="flex flex-col items-start gap-4 sm:gap-6">
           <SuccessMark />
           <Button variant="brand" size="lg" onClick={() => navigate(destination)}>
             Continue to dashboard <ArrowRight />
@@ -170,7 +170,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
       wide
     >
       <StepProgress step={step} total={2} titles={stepTitles} />
-      <form onSubmit={submit} noValidate className="mt-7">
+      <form onSubmit={submit} noValidate className="mt-4 sm:mt-7">
         <div ref={stepRef}>
           <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.div
@@ -181,7 +181,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
               animate="center"
               exit="exit"
               transition={{ duration: 0.22, ease: EASE }}
-              className="space-y-5"
+              className="space-y-4 sm:space-y-5"
             >
               {step === 0 ? (
                 <>
@@ -194,7 +194,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
                 </>
               ) : (
                 <>
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                     <div data-field="phonenumber">
                       <PhoneField value={form.phonenumber} onChange={update("phonenumber")} error={errors.phonenumber} />
                     </div>
@@ -213,7 +213,7 @@ function Wizard({ profile }: { profile?: MyProfile }) {
           </AnimatePresence>
         </div>
 
-        <div className="mt-8 flex items-center gap-3">
+        <div className="mt-5 flex items-center gap-3 sm:mt-8">
           {step === 1 ? (
             <Button type="button" variant="outline" size="lg" className={ghostBtn} onClick={() => goTo(0)} disabled={mutation.isPending}>
               <ArrowLeft /> Back

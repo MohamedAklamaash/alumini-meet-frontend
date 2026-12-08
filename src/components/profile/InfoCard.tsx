@@ -4,9 +4,9 @@ export type InfoRow = { label: string; value?: string };
 
 export default function InfoCard({ title, rows }: { title: string; rows: InfoRow[] }) {
   return (
-    <section className="h-full rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
-      <h2 className="font-display text-2xl text-ink">{title}</h2>
-      <dl className="mt-4 space-y-4">
+    <section className="h-full rounded-2xl border border-ink/10 bg-white p-4 sm:p-6">
+      <h2 className="font-display text-xl sm:text-2xl text-ink">{title}</h2>
+      <dl className="mt-3 space-y-3 sm:mt-4 sm:space-y-4">
         {rows.map((r) => (
           <div key={r.label}>
             <dt className="font-mono text-xs uppercase tracking-[0.18em] text-ink/55">{r.label}</dt>

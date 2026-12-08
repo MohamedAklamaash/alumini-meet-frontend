@@ -113,7 +113,7 @@ export default function Combobox({ label, value, onChange, options: given, place
           onKeyDown={onKeyDown}
           className={cn(
             "w-full rounded-xl border bg-white pr-10 text-ink outline-none transition-[border-color,box-shadow,padding] placeholder:text-ink/40 focus:border-brand-deep focus:ring-4 focus:ring-brand/25 aria-[invalid=true]:border-destructive",
-            compact ? "h-10 text-sm" : "h-12 text-[15px] sm:text-base",
+            compact ? "h-10 text-sm" : "h-11 text-[15px] sm:h-12 sm:text-base",
             !searchable && "cursor-pointer select-none caret-transparent",
             filterActive ? "border-brand-deep bg-brand/[0.07] font-semibold" : "border-border",
             open && searchable ? "pl-10" : "pl-4",

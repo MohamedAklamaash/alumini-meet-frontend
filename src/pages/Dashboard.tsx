@@ -19,10 +19,10 @@ import { cn } from "@/lib/utils"
 
 function SectionHead({ label, title, children }: { label: string; title: React.ReactNode; children?: React.ReactNode }) {
     return (
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+        <div className="mb-4 flex flex-wrap items-end sm:mb-8 justify-between gap-x-8 gap-y-2">
             <div>
                 <p className={cn(eyebrow, "text-brand-deep")}>{label}</p>
-                <h2 className="mt-2 font-display text-4xl leading-tight text-ink sm:text-5xl">{title}</h2>
+                <h2 className="mt-1 font-display text-3xl leading-tight text-ink sm:mt-2 sm:text-5xl">{title}</h2>
             </div>
             {children}
         </div>
@@ -31,9 +31,9 @@ function SectionHead({ label, title, children }: { label: string; title: React.R
 
 function CardSkeletons() {
     return (
-        <div role="status" aria-label="Loading activities" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div role="status" aria-label="Loading activities" className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             {[0, 1, 2, 3].map((i) => (
-                <div key={i} className={cn(card, "space-y-4 p-6")}>
+                <div key={i} className={cn(card, "space-y-3 p-4 sm:space-y-4 sm:p-6")}>
                     <Skeleton className="size-12 rounded-2xl bg-ink/10" />
                     <Skeleton className="h-7 w-3/4 bg-ink/10" />
                     <Skeleton className="h-4 w-full bg-ink/10" />
@@ -84,7 +84,7 @@ export default function Dashboard() {
                 <Checklist steps={steps} loading={profile.isLoading || activities.isLoading} />
             </Greeting>
 
-            <main className="mx-auto max-w-6xl space-y-20 px-5 py-14 sm:space-y-28 sm:px-8 sm:py-20">
+            <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:space-y-28 sm:px-8 sm:py-20">
                 <section id="activities" className="scroll-mt-24">
                     <SectionHead label="Activities" title={<>Pick your <span className="italic text-brand-deep">moments.</span></>}>
                         {!loading && !failed && (
@@ -95,7 +95,7 @@ export default function Dashboard() {
                         )}
                     </SectionHead>
                     {failed ? (
-                        <div role="alert" className="rounded-2xl border border-destructive/30 bg-white px-6 py-14 text-center">
+                        <div role="alert" className="rounded-2xl border border-destructive/30 bg-white px-6 py-8 text-center sm:py-14">
                             <AlertCircle className="mx-auto size-7 text-destructive" aria-hidden />
                             <p className="mt-4 font-display text-3xl">We could not load your dashboard</p>
                             <p className="mx-auto mt-1 max-w-sm text-ink/70">Check your connection and try again.</p>
@@ -104,7 +104,7 @@ export default function Dashboard() {
                     ) : loading ? (
                         <CardSkeletons />
                     ) : events.data?.length ? (
-                        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
                             {[...events.data].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((event, i) => (
                                 <ActivityCard
                                     key={event.id}
@@ -117,7 +117,7 @@ export default function Dashboard() {
                             ))}
                         </ul>
                     ) : (
-                        <div className="rounded-2xl border border-dashed border-ink/25 px-6 py-14 text-center">
+                        <div className="rounded-2xl border border-dashed border-ink/25 px-6 py-8 text-center sm:py-14">
                             <CalendarDays className="mx-auto size-7 text-brand-deep" aria-hidden />
                             <p className="mt-4 font-display text-3xl">Activities are coming soon</p>
                             <p className="mx-auto mt-1 max-w-sm text-ink/70">Check back shortly. We will list them here as soon as they are set.</p>
@@ -125,10 +125,10 @@ export default function Dashboard() {
                     )}
                 </section>
 
-                <section aria-labelledby="when-where" className="flex flex-col gap-4 rounded-3xl bg-ink p-6 text-paper sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <section aria-labelledby="when-where" className="flex flex-col gap-2 rounded-3xl bg-ink p-4 text-paper sm:gap-4 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                     <div>
                         <h2 id="when-where" className={cn(eyebrow, "text-brand")}>When and where</h2>
-                        <p className="mt-2 font-display text-3xl leading-tight">{reunion.dateLabel}</p>
+                        <p className="mt-1 font-display text-2xl leading-tight sm:mt-2 sm:text-3xl">{reunion.dateLabel}</p>
                         <p className="mt-1 flex items-center gap-2 text-paper/70">
                             <MapPin className="size-4 shrink-0 text-brand" aria-hidden /> {reunion.venue}
                         </p>

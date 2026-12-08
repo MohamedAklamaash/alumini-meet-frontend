@@ -31,7 +31,7 @@ function useRadioKeys(options: Choice[], value: string, onChange: (v: string) =>
 function Group({ label, name, error, children }: Pick<Props, "label" | "name" | "error"> & { children: React.ReactNode }) {
   return (
     <div data-field={name} role="radiogroup" aria-label={label} aria-invalid={error ? true : undefined}>
-      <p className="mb-2 text-sm font-semibold text-ink">{label}</p>
+      <p className="mb-1.5 text-sm font-semibold sm:mb-2 text-ink">{label}</p>
       {children}
       {error && <p className="mt-1.5 text-sm text-destructive">{error}</p>}
     </div>
@@ -75,7 +75,7 @@ export function CardChoice({ label, name, value, options, onChange, error }: Pro
   const { refs, onKeyDown, tabbable } = useRadioKeys(options, value, onChange);
   return (
     <Group label={label} name={name} error={error}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
         {options.map((o, i) => {
           const selected = o.value === value;
           return (
@@ -90,7 +90,7 @@ export function CardChoice({ label, name, value, options, onChange, error }: Pro
               onKeyDown={(e) => onKeyDown(e, i)}
               whileTap={reduce ? undefined : { scale: 0.98 }}
               className={cn(
-                "relative flex items-center gap-4 rounded-2xl border p-4 text-left outline-none transition-[background-color,border-color,box-shadow] duration-200 focus-visible:ring-4 focus-visible:ring-brand/30",
+                "relative flex items-center gap-3 rounded-2xl border p-3 text-left sm:gap-4 sm:p-4 outline-none transition-[background-color,border-color,box-shadow] duration-200 focus-visible:ring-4 focus-visible:ring-brand/30",
                 selected ? "border-ink bg-white shadow-md shadow-ink/10" : "border-ink/15 bg-white hover:border-ink/40",
                 error && !selected && "border-destructive/50",
               )}
