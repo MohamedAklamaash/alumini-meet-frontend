@@ -21,7 +21,7 @@ export const Home = () => {
 
   useEffect(() => {
     if (!hash) return;
-    return scrollToIdWhenReady(hash.slice(1), true);
+    return scrollToIdWhenReady(hash.slice(1));
   }, [hash]);
 
   useEffect(() => {

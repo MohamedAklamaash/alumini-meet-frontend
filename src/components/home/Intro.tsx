@@ -8,6 +8,7 @@ const KEY = "intro-seen";
 export function shouldPlayIntro() {
   if (typeof window === "undefined") return false;
   if (window.location.search.includes("intro=1")) return true;
+  if (window.location.hash) return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   if (navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return false;
   try { return sessionStorage.getItem(KEY) !== "1"; } catch { return false; }

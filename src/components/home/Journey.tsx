@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
+import { useEffect } from "react";
 import Img from "./Img";
 import Reveal from "./Reveal";
 import TimelineDot from "./TimelineDot";
 import { event, milestones } from "@/content/event";
+import { imageUrl, mediumUrl } from "@/lib/images";
 import type { Milestone } from "@/content/event";
 
 const startYear = event.firstBatchYear;
@@ -82,19 +84,16 @@ function StackCard({ m, index, pos }: { m: Milestone; index: number; pos: Motion
   const y = useTransform(d, (v) => (v < 0 ? `${clamp01(-v) * 108}%` : `${-clamp01(v) * 5}%`));
   const scale = useTransform(d, (v) => 1 - clamp01(v) * 0.07);
   const dim = useTransform(d, (v) => clamp01(v) * 0.55);
-  const imageScale = useTransform(d, (v) => 1 + clamp01(Math.abs(v)) * 0.1);
 
   return (
     <motion.article
       style={{ y, scale, zIndex: index }}
-      className="absolute inset-0 flex origin-top flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-2 shadow-2xl shadow-black/50 will-change-transform"
+      className="absolute inset-0 flex origin-top flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-2 will-change-transform"
     >
       <div className="relative min-h-0 flex-[1.15] overflow-hidden">
-        <motion.div style={{ scale: imageScale }} className="h-full w-full">
-          <Img name={m.image} alt={m.title} sizes="92vw" className="h-full w-full object-cover" />
-        </motion.div>
+        <Img name={m.image} alt={m.title} medium className="h-full w-full object-cover" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-2 to-transparent" />
-        <span className="absolute left-5 top-4 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-paper backdrop-blur">
+        <span className="absolute left-5 top-4 rounded-full bg-ink/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-paper">
           Year {label(m)}
         </span>
       </div>
@@ -120,6 +119,25 @@ function MobileStack() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const pos = useTransform(scrollYProgress, [0, 1], [0, milestones.length - 1]);
   const year = useTransform(pos, (v) => startYear + milestones[Math.round(v)].offset);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        for (const m of milestones) {
+          const img = new Image();
+          img.src = mediumUrl(m.image) ?? imageUrl(m.image);
+          void img.decode().catch(() => undefined);
+        }
+      },
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div ref={ref} style={{ height: `${100 + (milestones.length - 1) * 75}svh` }} className="relative lg:hidden">

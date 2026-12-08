@@ -37,10 +37,10 @@ export default function SiteNav() {
         aria-label="Primary"
         style={{ maxWidth: scrolled ? "72rem" : "100%" }}
         className={cn(
-          "mx-auto flex items-center justify-between gap-3 border backdrop-blur-xl transition-[max-width,border-radius,background-color,padding,border-color] duration-300 ease-out sm:gap-4",
+          "mx-auto flex items-center justify-between gap-3 border sm:backdrop-blur-xl transition-[max-width,border-radius,background-color,padding,border-color] duration-300 ease-out sm:gap-4",
           scrolled
             ? "rounded-full border-white/10 bg-ink/95 py-1.5 pl-4 pr-1.5 sm:py-2 sm:pl-5 sm:pr-2"
-            : "rounded-none border-transparent border-b-white/10 bg-ink/60 px-4 py-3 sm:px-8 sm:py-4",
+            : "rounded-none border-transparent border-b-white/10 bg-ink/90 px-4 sm:bg-ink/60 py-3 sm:px-8 sm:py-4",
         )}
       >
         <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="whitespace-nowrap font-display text-xl text-paper sm:text-2xl">

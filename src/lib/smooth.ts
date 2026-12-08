@@ -3,7 +3,7 @@ import type Lenis from "lenis";
 let instance: Lenis | null = null;
 
 export function startSmoothScroll() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return () => {};
   let frame = 0;
   let cancelled = false;
   import("lenis").then(({ default: LenisCtor }) => {
@@ -31,10 +31,33 @@ export function scrollToId(id: string, immediate = false) {
   return true;
 }
 
-export function scrollToIdWhenReady(id: string, immediate = false) {
-  let tries = 0;
-  const timer = window.setInterval(() => {
-    if (scrollToId(id, immediate) || ++tries > 60) window.clearInterval(timer);
-  }, 50);
-  return () => window.clearInterval(timer);
+const targetTop = (el: HTMLElement) => {
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  return Math.max(0, Math.round(window.scrollY + el.getBoundingClientRect().top - margin));
+};
+
+export function scrollToIdWhenReady(id: string) {
+  const started = performance.now();
+  let timer = 0;
+  const stop = () => {
+    window.clearTimeout(timer);
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) window.removeEventListener(type, stop);
+  };
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) window.addEventListener(type, stop, { passive: true, once: true });
+
+  const align = () => {
+    const el = document.getElementById(id);
+    if (el) {
+      const top = targetTop(el);
+      if (Math.abs(window.scrollY - top) > 3) {
+        if (instance) instance.scrollTo(top, { immediate: true });
+        else window.scrollTo({ top, behavior: "auto" });
+      }
+    }
+    if (performance.now() - started < 3000) timer = window.setTimeout(align, 80);
+    else stop();
+  };
+  align();
+  void document.fonts?.ready.then(align);
+  return stop;
 }

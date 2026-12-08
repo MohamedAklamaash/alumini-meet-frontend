@@ -7,6 +7,7 @@ const OUT = "src/assets/optimized";
 const MAX_WIDTH = 1600;
 const LOW_WIDTH = 24;
 const SMALL_WIDTH = 480;
+const MEDIUM_WIDTH = 960;
 
 const slug = (name) =>
   path.parse(name).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -32,6 +33,7 @@ for (const file of await walk(SRC)) {
     .webp({ quality: 74, effort: 5 })
     .toBuffer({ resolveWithObject: true });
   await writeFile(outFile, data);
+  await sharp(data).resize({ width: MEDIUM_WIDTH, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toFile(path.join(OUT, `${name}-md.webp`));
   await sharp(data).resize({ width: SMALL_WIDTH, withoutEnlargement: true }).webp({ quality: 70, effort: 5 }).toFile(path.join(OUT, `${name}-sm.webp`));
   const blur = await sharp(data).resize(LOW_WIDTH).blur(1).webp({ quality: 40 }).toBuffer();
   manifest.push({

@@ -22,4 +22,6 @@ export const imageUrl = (name: string) => {
 
 export const smallUrl = (name: string) => byName.get(`${name}-sm`);
 
+export const mediumUrl = (name: string) => byName.get(`${name}-md`);
+
 export const galleryNames = Object.keys(images).filter((n) => images[n].group === "gallery");

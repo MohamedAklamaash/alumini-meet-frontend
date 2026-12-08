@@ -25,6 +25,8 @@ export const ApiEndpoints = {
     GET_USER_SINGINGS: `${BASE_URL}/events/user/singings`,
     ME: `${BASE_URL}/auth/me`,
     MY_PROFILE: `${BASE_URL}/completeprofiledetails/me`,
+    SCHEDULE: `${BASE_URL}/schedule`,
+    SCHEDULE_EMAIL: `${BASE_URL}/schedule/email`,
     RESEND_OTP: `${BASE_URL}/auth/resend-otp`,
     FORGOT_PASSWORD: `${BASE_URL}/auth/forgot-password`,
     RESET_PASSWORD: `${BASE_URL}/auth/reset-password`,

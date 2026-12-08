@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { images, imageUrl, smallUrl } from "@/lib/images";
+import { images, imageUrl, mediumUrl, smallUrl } from "@/lib/images";
 
 type Props = {
   name: string;
@@ -7,17 +7,20 @@ type Props = {
   className?: string;
   priority?: boolean;
   sizes?: string;
+  medium?: boolean;
 };
 
-export default function Img({ name, alt, className = "", priority = false, sizes }: Props) {
+export default function Img({ name, alt, className = "", priority = false, sizes, medium = false }: Props) {
   const [loaded, setLoaded] = useState(false);
   const meta = images[name];
   const small = smallUrl(name);
+  const mid = mediumUrl(name);
+  const src = medium && mid ? mid : imageUrl(name);
 
   return (
     <img
-      src={imageUrl(name)}
-      srcSet={small && sizes ? `${small} 480w, ${imageUrl(name)} ${meta.width}w` : undefined}
+      src={src}
+      srcSet={!medium && small && sizes ? `${small} 480w, ${mid ? `${mid} 960w, ` : ""}${imageUrl(name)} ${meta.width}w` : undefined}
       alt={alt}
       width={meta.width}
       height={meta.height}

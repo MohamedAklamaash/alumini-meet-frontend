@@ -6,15 +6,15 @@ export const event = {
   years: 25,
   firstBatchYear: 2002,
   // Dates and schedule are tentative. Confirm the resort, hostel booking and dinner before launch.
-  startsAt: "2027-07-17T11:00:00+05:30",
-  endsAt: "2027-07-19T12:00:00+05:30",
-  dateLabel: "17 to 19 July 2027",
+  startsAt: "2027-07-17T09:00:00+05:30",
+  dateLabel: "17 July 2027",
+  dayLabel: "Saturday, 17 July 2027",
   venue: "PSG College of Technology, Coimbatore",
   mapQuery: "11.0245,77.0028",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=PSG+College+of+Technology%2C+Peelamedu%2C+Coimbatore",
   tagline: "Every batch, one campus, one day. This year we also celebrate 25 years of Software Engineering.",
   intro:
-    "It has been a while. Some of you live a short drive from campus, some a flight away, and every one of you has a story your friends might not have heard yet. From 17 to 19 July 2027 we are meeting where it all began, with the same corridors and the same teachers. The programme turns 25 this year, so take the weekend, bring your family, and let us catch up on all of it.",
+    "It has been a while. Some of you live a short drive from campus, some a flight away, and every one of you has a story your friends might not have heard yet. On 17 July 2027 we are meeting where it all began, with the same corridors and the same teachers. The programme turns 25 this year, so take the weekend, bring your family, and let us catch up on all of it.",
   heroImage: "site-psg-a-block",
 } as const;
 
@@ -81,49 +81,29 @@ export const contacts = [
   { role: "Registration support", name: "Aklamaash", phone: "+91 63692 02355", email: "aklamaash78@gmail.com" },
 ];
 
-export const arrivalNote =
-  "Arrive in Coimbatore on the evening of 16 July or the morning of 17 July. Hostel stay at PSG Tech to be confirmed.";
+export type ScheduleItem = { time: string; title: string; note: string };
 
 export type ScheduleDay = {
   day: string;
   date: string;
   title: string;
-  items: { time: string; title: string; note: string }[];
+  items: ScheduleItem[];
 };
 
-export const schedule: ScheduleDay[] = [
-  {
-    day: "Saturday",
-    date: "17 July",
-    title: "Back on campus",
-    items: [
-      { time: "9:00 AM", title: "Breakfast", note: "At the hostel, the guest house or a restaurant nearby." },
-      {
-        time: "11:00 AM to 3:00 PM",
-        title: "Meet-up at college",
-        note: "Staff felicitation, the alumni event, the group photo, a round-up of the college and time to meet students and fellow alumni.",
-      },
-      {
-        time: "3:00 PM to 8:00 PM",
-        title: "Around Coimbatore, then culturals",
-        note: "A Coimbatore round-up together, then back to college for the cultural evening.",
-      },
-      { time: "8:00 PM", title: "Dinner", note: "A buffet dinner. Place to be confirmed." },
-    ],
-  },
-  {
-    day: "Sunday",
-    date: "18 July",
-    title: "A day at the resort",
-    items: [
-      { time: "Morning", title: "Check out from PSG Tech", note: "Then head to the resort. Pollachi and Anaikatti are the options being looked at." },
-      { time: "Rest of the day", title: "Stay and spend time together", note: "Bring your family. Fun, dance and music." },
-    ],
-  },
-  {
-    day: "Monday",
-    date: "19 July",
-    title: "See you again",
-    items: [{ time: "Morning", title: "Check out and head home", note: "Safe travels, and keep in touch." }],
-  },
-];
+export const publicDay: ScheduleDay = {
+  day: "Saturday",
+  date: "17 July",
+  title: "Back on campus",
+  items: [
+    { time: "9:00 AM", title: "Breakfast", note: "At the hostel, the guest house or a restaurant nearby." },
+    {
+      time: "11:00 AM to 3:00 PM",
+      title: "Meet-up at college",
+      note: "Staff felicitation, the alumni event, the group photo, a round-up of the college and time to meet students and fellow alumni.",
+    },
+    { time: "3:00 PM to 8:00 PM", title: "Around Coimbatore, then culturals", note: "A Coimbatore round-up together, then back to college for the cultural evening." },
+    { time: "8:00 PM", title: "Dinner", note: "A buffet dinner. Place to be confirmed." },
+  ],
+};
+
+export const SPECIAL_BATCH_YEAR = 2002;
