@@ -12,10 +12,23 @@ import { googleCalendarUrl, SPECIAL_END } from "@/lib/calendar";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const toMinutes = (t: string) => {
+const toMinutes = (t: string): number | null => {
   const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t);
-  if (!m) return 0;
-  return (Number(m[1]) % 12 + (m[3].toUpperCase() === "PM" ? 12 : 0)) * 60 + Number(m[2]);
+  if (m) return (Number(m[1]) % 12 + (m[3].toUpperCase() === "PM" ? 12 : 0)) * 60 + Number(m[2]);
+  if (/morning/i.test(t)) return 9 * 60;
+  if (/afternoon|rest of the day/i.test(t)) return 14 * 60;
+  if (/evening/i.test(t)) return 18 * 60;
+  return null;
+};
+
+const dayStarts = (items: ScheduleDay["items"]) => {
+  const out: number[] = [];
+  items.forEach((it, i) => {
+    const prev = out[i - 1];
+    const v = toMinutes(it.time.split(" to ")[0]) ?? (prev ?? 9 * 60) + 120;
+    out.push(prev !== undefined && v <= prev ? prev + 60 : v);
+  });
+  return out;
 };
 
 const clockText = (total: number) => {
@@ -61,7 +74,7 @@ function Timetable({ d }: { d: ScheduleDay }) {
   const label = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
   const n = d.items.length;
-  const starts = d.items.map((it) => toMinutes(it.time.split(" to ")[0]));
+  const starts = dayStarts(d.items);
   const mins = n > 1 ? starts : [starts[0], starts[0]];
   const stops = n > 1 ? starts.map((_, i) => i / (n - 1)) : [0, 1];
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
