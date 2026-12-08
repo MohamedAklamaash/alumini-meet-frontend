@@ -1,4 +1,46 @@
 {
+ "gallery-2025-01": {
+  "group": "gallery",
+  "width": 1600,
+  "height": 1067,
+  "bytes": 72874,
+  "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZgCdMoADUlNrH8lxeV+QMoAA/sjadGAV3klwX+2dNfHJe0kZzXfDBgGgluxfO0XSLgmg7g24SjeObL5U78AYorplUp/K23e1kPOaHW1g8C9cKnAAAA=="
+ },
+ "gallery-2025-02": {
+  "group": "gallery",
+  "width": 1600,
+  "height": 1067,
+  "bytes": 91892,
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoRwACxuWc+OVJYjWL5ugAD30+dqT+6IPy+dd0LHi+LWnW1toArFbC63IEN+fFoFKOSRvb4nrVzwIGDoPvEL3heLyS18a6iSsAA="
+ },
+ "gallery-2025-03": {
+  "group": "gallery",
+  "width": 1600,
+  "height": 1067,
+  "bytes": 91892,
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoRwACxuWc+OVJYjWL5ugAD30+dqT+6IPy+dd0LHi+LWnW1toArFbC63IEN+fFoFKOSRvb4nrVzwIGDoPvEL3heLyS18a6iSsAA="
+ },
+ "gallery-2025-04": {
+  "group": "gallery",
+  "width": 1067,
+  "height": 1600,
+  "bytes": 47060,
+  "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACQBwCdASoYACQAPu1qrFEppaQipWzJMB2JagCsMyYBp+e7MBR1iQhoTbj+KJa7hV0l5hlohBwRv+5PyJxcg4kPPBe5D+AA/tfOY+MWuHS3oGZSqsp+1Va6kbUelR528ixioX4Y8lZnHC5ik6IQBVx/N6Yr7FAIctb/AzH1Pzk3WItY3M7Hfeb+fvxniwdzXD++8tlWZUc4lmO6ImQQVpdSLQPblBBLm08t5vPJol2cUiA/jWDexj8UVBo4odgpix/XFU1EB6jL9zcDvSzktYrcKML1HmRpN/TVnD/YIeAAAA=="
+ },
+ "gallery-2025-05": {
+  "group": "gallery",
+  "width": 1600,
+  "height": 1067,
+  "bytes": 77090,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdMoABcWpe6wd44rgA6c8eAjNnT6OQAnoy25glHJ/NJP8ipeIsglOoXqvW/aLb0+dpCag0ognScQ5WrZtto0ChYew+annmU6hPnbUTSecWS8yU1f1qYf6FFwAA"
+ },
+ "gallery-2025-06": {
+  "group": "gallery",
+  "width": 1600,
+  "height": 1067,
+  "bytes": 78540,
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JZACdMoACa847rnPioBaWa1oAAMkzbU8EIwOtvwMBqV/pirh1muBoxJK7rkYiQYMmorEcXrl1jrEc+1h/E5NBux+ueThAp+f8si3kzzrdyQLGEsyDZ+WpAXidu9/XLXqeEwAA"
+ },
  "gallery-a": {
   "group": "gallery",
   "width": 1600,
